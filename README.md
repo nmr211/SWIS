@@ -5,7 +5,7 @@ Paper Name + DOI
 
 We recomend reading this (short) paper before getting started.
 
-# Sampling-Toolbox
+# LHS-SWi
 
 Toolbox used to generate Latin Hypercube Samples (LHS) for Space Weather Indices.
 
