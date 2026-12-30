@@ -1,4 +1,4 @@
-# LHS-SWi
+# SWIS Toolbox
 
 Toolbox used to generate Latin Hypercube Samples (LHS) for Space Weather Indices.
 
