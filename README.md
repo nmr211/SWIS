@@ -1,10 +1,3 @@
-# Before Starting
-An introduction to the Sampling-Toolbox is provided in the paper.
-
-Paper Name + DOI
-
-We recomend reading this (short) paper before getting started.
-
 # LHS-SWi
 
 Toolbox used to generate Latin Hypercube Samples (LHS) for Space Weather Indices.
@@ -25,7 +18,6 @@ The workflow:
   - IMF components: `bx`, `by`, `bz`
   - Solar wind: `swvel`, `swden`
   - Geomagnetic indices: `al`
-  - Atmospheric winds: `un`
   - Solar flux: `f107`
 - NetCDF output for easy scientific integration
 - Simple runner script for non-technical users
@@ -36,13 +28,12 @@ The workflow:
 
 ### 1. Download and Unzip the Data
 
-Download the toolbox files and unzip the provided datasets called Indices.zip, AL_data.zip, and Zonal_Wind_Data.zip.
+Download the toolbox files and unzip the provided datasets called Indices.zip and AL_data.zip.
 
 After extracting the data, ensure the following data folders/files are available in the toolbox directory:
 
 - `AL_data` — geomagnetic index data
 - `Indices` — space weather index datasets
-- `Zonal wind` — atmospheric zonal wind observations
 
 These datasets contain the observational records used to fit the statistical distributions for each input parameter.
 
@@ -54,12 +45,18 @@ The sampling process is controlled through the script.
 Edit `run_toolbox.py` to define the number of samples, variables, and output filename.
 
 ```python
-SAMPLES = 10000
+# ==== USER SETTINGS: edit these ====
+SAMPLES = 10000      # Set the number of samples needed
 
 VARIABLES = [
-    "bx", "by", "bz",
-    "swvel", "swden",
-    "al", "un", "f107"
+    "bx",            # Comment out the variables that are not needed
+    "by", 
+    "bz",
+    "swvel", 
+    "swden",
+    "al", 
+    "un",       
+    "f107"
 ]
 
 OUTPUT_FILE = "lhs_samples.nc"
@@ -77,7 +74,7 @@ python run_toolbox.py
 
 The script will then generate the requested number of samples.
 
-After completion, the output file will be created:
+After completion, the output file will be created.
 
 ```text
 lhs_samples.nc
